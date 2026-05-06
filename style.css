@@ -1,0 +1,96 @@
+:root {
+    --bg-color: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --accent: #38bdf8;
+    --text: #f8fafc;
+}
+
+body {
+    margin: 0; padding: 0;
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.background-blobs {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; overflow: hidden;
+}
+
+.blob {
+    position: absolute; width: 250px; height: 250px;
+    filter: blur(80px); border-radius: 50%; opacity: 0.3;
+}
+.blob-1 { top: -50px; right: -50px; background: #c026d3; }
+.blob-2 { bottom: 50px; left: -80px; background: #38bdf8; }
+
+header { padding: 40px 20px 10px; }
+h1 { font-size: 32px; margin: 0; font-weight: 800; }
+#stats { opacity: 0.5; font-size: 14px; margin-top: 5px; }
+
+.messages-container { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+
+.message-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 20px;
+    transition: all 0.4s ease;
+}
+
+.card-content { font-size: 16px; line-height: 1.5; margin-bottom: 20px; }
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.btn {
+    border: none; padding: 14px; border-radius: 16px;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: 0.2s; color: white;
+}
+
+.btn-read { background: rgba(255, 255, 255, 0.1); }
+.btn-reply { background: var(--accent); }
+
+/* Кнопка финального статуса */
+.btn-status {
+    grid-column: span 2;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: default;
+    pointer-events: none;
+}
+
+.is-done {
+    opacity: 0.6;
+    transform: scale(0.98);
+}
+
+/* Шторка */
+.bottom-sheet {
+    position: fixed; bottom: -100%; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); z-index: 100; transition: 0.4s;
+}
+.bottom-sheet.active { bottom: 0; }
+
+.sheet-content {
+    position: absolute; bottom: 0; width: 100%;
+    background: #1e293b; border-top-left-radius: 32px; border-top-right-radius: 32px;
+    padding: 24px; box-sizing: border-box;
+}
+
+.handle { width: 40px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin: 0 auto 15px; }
+
+textarea {
+    width: 100%; background: rgba(0,0,0,0.2); border: 1px solid var(--glass-border);
+    border-radius: 18px; padding: 15px; color: white; height: 120px;
+    resize: none; box-sizing: border-box; font-size: 16px; outline: none;
+}
+
+.sheet-buttons { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 20px; }
+.btn-cancel { background: rgba(255,255,255,0.05); }
+.btn-send { background: var(--accent); }
